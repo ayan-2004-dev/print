@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrintPro - Professional Printing Services</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #4361ee;
+      --secondary-color: #3a0ca3;
+      --accent-color: #7209b7;
+      --light-accent: #f72585;
+      --text-color: #333;
+      --light-text: #666;
+      --bg-color: #f8f9fa;
+      --card-bg: #fff;
+      --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.1);
+      --radius: 16px;
+      --text-dark: #1a1a1a;
+      --text-light: #555;
+      --border: rgba(0, 0, 0, 0.03);
+      --bg-light: #f8f9fa;
+      --bg-white: #fff;
+      --gradient: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      --gradient-light: linear-gradient(135deg, var(--primary-color), var(--light-accent));
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Navbar styling */
+    .navbar {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      padding: 1rem 0;
+      background-color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      padding: 0.6rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      color: var(--primary-color);
+    }
+
+    .navbar-nav .nav-link {
+      position: relative;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #333;
+      margin: 0 10px;
+      padding: 0.5rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--gradient);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after {
+      width: 100%;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary-color);
+    }
+
+    .navbar-nav .nav-link.active {
+      color: var(--primary-color);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      border: none;
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+      background: var(--gradient-light);
+    }
+
+    .btn-outline-primary {
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      font-weight: 600;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    @media (max-width: 991px) {
+      .navbar-nav {
+        text-align: center;
+        margin-top: 1rem;
+      }
+      .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+      }
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 120px 0 80px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(67, 97, 238, 0.03)"/></svg>');
+      background-size: cover;
+    }
+
+    .hero-section .p1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      display: inline-block;
+      background: rgba(67, 97, 238, 0.1);
+      padding: 5px 15px;
+      border-radius: 30px;
+    }
+
+    .hero-section .heading {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-section .heading3 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .hero-section .heading2 {
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      max-width: 500px;
+    }
+
+    /* Service Buttons */
+    .service-buttons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      width: 90%;
+    }
+
+    .service-buttons .btn {
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      background: transparent;
+      font-weight: 500;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .service-buttons .btn:hover {
+      background: var(--gradient);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+    }
+
+    /* Image */
+    .hero-section img {
+      width: 80%;
+      border-radius: 20px;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 991px) {
+      .hero-section {
+        padding: 80px 20px 50px;
+        text-align: center;
+      }
+
+      .hero-section::before {
+        width: 100%;
+        opacity: 0.3;
+      }
+
+      .hero-section .heading {
+        font-size: 2.8rem;
+      }
+
+      .hero-section .heading3 {
+        font-size: 2.5rem;
+      }
+
+      .hero-section .heading2 {
+        margin: 0 auto 30px;
+      }
+
+      .service-buttons {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .hero-section img {
+        margin-top: 30px;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .service-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .service-buttons .btn {
+        width: 80%;
+      }
+    }
+
+    /* Stats Section */
+    .stats-section {
+      padding: 80px 0;
+      background-color: var(--bg-white);
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid var(--border);
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 30px;
+      box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+    }
+
+    .stat-content h3 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--light-text);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .stats-section {
+        padding: 50px 0;
+      }
+
+      .stat-content h3 {
+        font-size: 32px;
+      }
+
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+      }
+    }
+
+    /* Section Styling */
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .bg-light {
+      background-color: var(--bg-light) !important;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    .section-subtitle {
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+
+    .section-description {
+      font-size: 18px;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* Service Cards */
+    .service-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 40px 30px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 25px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 36px;
+      box-shadow: 0 10px 20px rgba(67, 97, 238, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.1);
+      box-shadow: 0 15px 30px rgba(67, 97, 238, 0.3);
+    }
+
+    .service-card h4 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .service-card p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .service-features li {
+      padding: 8px 0;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+    }
+
+    .service-features li i {
+      color: var(--primary-color);
+      margin-right: 10px;
+      font-size: 14px;
+    }
+
+    .service-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Price Table Styling */
+    .price-table {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .price-table:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .price-header {
+      background: var(--gradient);
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+    }
+
+    .price-header h4 {
+      font-size: 22px;
+      margin-bottom: 0;
+    }
+
+    .price-body {
+      padding: 0;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .price-item:hover {
+      background-color: rgba(67, 97, 238, 0.03);
+    }
+
+    .price-item:nth-child(even) {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .price-item:nth-child(even):hover {
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+
+    .price-item:last-child {
+      border-bottom: none;
+    }
+
+    .price-name {
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .price-cost {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .price-note {
+      padding: 15px 20px;
+      background-color: rgba(67, 97, 238, 0.05);
+      font-size: 14px;
+      color: var(--light-text);
+      text-align: center;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* Price Filter */
+    .price-filter {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .price-filter-btn {
+      background: transparent;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .price-filter-btn.active,
+    .price-filter-btn:hover {
+      background: var(--gradient);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    /* Cart Notification */
+    .cart-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--gradient);
+      color: white;
+      padding: 15px 25px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      display: none;
+      z-index: 1000;
+      max-width: 300px;
+    }
+
+    .cart-notification.show {
+      display: block;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: #fff;
+      padding: 70px 0 20px;
+    }
+
+    .footer h5 {
+      color: #fff;
+      margin-bottom: 25px;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer h5::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+
+    .footer p, .footer li {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer ul li a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer ul li a:hover {
+      color: var(--primary-color);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      margin-top: 50px;
+      text-align: center;
+      color: #888;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: #333;
+      border-radius: 50%;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: var(--gradient);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background-color: var(--bg-white);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 20px;
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .contact-details h4 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      color: var(--text-dark);
+    }
+
+    .contact-details p {
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    /* Form Styling */
+    .form-control {
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .section-title {
+        font-size: 32px;
+      }
+
+      .service-card {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .section-description {
+        font-size: 16px;
+      }
+
+      .service-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .section-header {
+        margin-bottom: 40px;
+      }
+
+      .service-card {
+        padding: 25px 15px;
+      }
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background: var(--gradient);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+    }
+    .whatsapp-float {
+    position: fixed;
+    bottom: 85px;
+    right: 25px;
+    z-index: 1000;
+}
+.whatsapp-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-link:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#"><i class="fas fa-print"></i> PrintPro</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav m-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#prices">Prices</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex">
+          <button class="btn btn-primary">Get Quote</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Text -->
+        <div class="col-lg-6 col-md-12">
+          <p class="p1">Premium Printing Services</p>
+          <h2 class="heading">Professional Printing & Copy Solutions</h2>
+          <p class="heading2">
+            We deliver high-quality printing, photocopy, binding, and document services with quick turnaround time and competitive pricing. Your satisfaction is our priority.
+          </p>
+          <div class="serv">
+            <div class="service-buttons">
+              <button class="btn">Fast Service</button>
+              <button class="btn">Quality Work</button>
+              <button class="btn">Best Price</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Image -->
+        <div class="col-lg-6 col-md-12 mt-4 mt-lg-0">
+          <img src="assets/img/paper_sizes-1-removebg-preview (1).png" alt="Printing Services" class="img-fluid">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" data-count="5000">0</h3>
+              <p class="stat-label">Happy Customers</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-print"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" data-count="100000">0</h3>
+              <p class="stat-label">Pages Printed</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" data-count="2500">0</h3>
+              <p class="stat-label">Projects Done</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-6">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-content">
+              <h3 class="stat-number" data-count="10">0</h3>
+              <p class="stat-label">Years Experience</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="hero-section" id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Left Text -->
+        <div class="col-lg-6 col-md-12">
+          <p class="p1">About Our Business</p>
+          <h2 class="heading3">We Provide <span style="color: #6A19C1;">Quality</span> Printing <span style="color:#6A19C1;">Services Since</span> 2014</h2>
+          <p class="heading2">
+            With over 10 years of experience, we have been serving students, professionals, and businesses with reliable printing and document solutions.
+          </p>
+          <div class="service-buttons">
+            <button class="btn">Our Story</button>
+            <button class="btn">Meet Our Team</button>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12 mt-4 mt-lg-0">
+          <img src="assets/img/how_to_print_high_quality_photos_at_home_1736183374 (1).jpg" alt="Printing Services" class="img-fluid" style="width:100%; border-radius: 30% 30px 30% 30px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section-padding bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h6 class="section-subtitle">Our Services</h6>
+        <h2 class="section-title">What We Offer</h2>
+        <p class="section-description">Comprehensive printing and document solutions for all your needs</p>
+      </div>
+      <div class="row g-4">
+        <!-- Service 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-copy"></i>
+            </div>
+            <h4>Photocopy & Printing</h4>
+            <p>High-quality B&W and color photocopy, document printing from USB, Email, Cloud</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> B&W Photocopy</li>
+              <li><i class="fas fa-check"></i> Color Printing</li>
+              <li><i class="fas fa-check"></i> Document Printing</li>
+              <li><i class="fas fa-check"></i> Bulk Orders</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Service 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-image"></i>
+            </div>
+            <h4>Photo Printing</h4>
+            <p>Professional photo printing in all standard sizes with premium quality paper</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Passport Photos</li>
+              <li><i class="fas fa-check"></i> 4x6, 5x7 Prints</li>
+              <li><i class="fas fa-check"></i> Matte & Glossy</li>
+              <li><i class="fas fa-check"></i> Photo Editing</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Service 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-book"></i>
+            </div>
+            <h4>Binding Services</h4>
+            <p>Professional binding services for projects, reports, thesis and documents</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Spiral Binding</li>
+              <li><i class="fas fa-check"></i> Hard Binding</li>
+              <li><i class="fas fa-check"></i> Thermal Binding</li>
+              <li><i class="fas fa-check"></i> Tape Binding</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Service 4 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-file-shield"></i>
+            </div>
+            <h4>Lamination</h4>
+            <p>Protect your important documents with high-quality lamination services</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Pouch Lamination</li>
+              <li><i class="fas fa-check"></i> Roll Lamination</li>
+              <li><i class="fas fa-check"></i> All Sizes Available</li>
+              <li><i class="fas fa-check"></i> Thick & Thin</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Service 5 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-id-card"></i>
+            </div>
+            <h4>Visiting Cards</h4>
+            <p>Custom designed visiting cards with professional finish and premium quality</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Design Service</li>
+              <li><i class="fas fa-check"></i> Premium Quality</li>
+              <li><i class="fas fa-check"></i> Quick Delivery</li>
+              <li><i class="fas fa-check"></i> Multiple Designs</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Service 6 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-scanner"></i>
+            </div>
+            <h4>Scanning & Digital</h4>
+            <p>High-resolution scanning and digital document conversion services</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Document Scanning</li>
+              <li><i class="fas fa-check"></i> Photo Scanning</li>
+              <li><i class="fas fa-check"></i> Digital Conversion</li>
+              <li><i class="fas fa-check"></i> PDF Creation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prices Section -->
+  <section id="prices" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <h6 class="section-subtitle">Our Pricing</h6>
+        <h2 class="section-title">Transparent & Competitive Prices</h2>
+        <p class="section-description">Clear pricing for all our services with no hidden charges</p>
+      </div>
+
+      <!-- Price Filter -->
+      <div class="price-filter">
+        <button class="price-filter-btn active" data-filter="all">All Services</button>
+        <button class="price-filter-btn" data-filter="printing">Printing</button>
+        <button class="price-filter-btn" data-filter="binding">Binding</button>
+        <button class="price-filter-btn" data-filter="finishing">Finishing</button>
+        <button class="price-filter-btn" data-filter="design">Design</button>
+      </div>
+
+      <div class="row">
+        <!-- Printing Services -->
+        <div class="col-lg-6 price-category" data-category="printing">
+          <div class="price-table">
+            <div class="price-header">
+              <h4><i class="fas fa-print me-2"></i>Printing Services</h4>
+            </div>
+            <div class="price-body">
+              <div class="price-item">
+                <span class="price-name">B&W Photocopy (Single Side)</span>
+                <span class="price-cost">Rs 2/page</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">B&W Photocopy (Double Side)</span>
+                <span class="price-cost">Rs 3/page</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Color Printing (A4)</span>
+                <span class="price-cost">Rs 15/page</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Color Printing (A3)</span>
+                <span class="price-cost">Rs 30/page</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Photo Print (4x6)</span>
+                <span class="price-cost">Rs 40/print</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Photo Print (5x7)</span>
+                <span class="price-cost">Rs 60/print</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Passport Photo (4 copies)</span>
+                <span class="price-cost">Rs 80/set</span>
+              </div>
+              <div class="price-note">
+                * Bulk orders (100+ pages) get 10% discount
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Binding Services -->
+        <div class="col-lg-6 price-category" data-category="binding">
+          <div class="price-table">
+            <div class="price-header">
+              <h4><i class="fas fa-book me-2"></i>Binding Services</h4>
+            </div>
+            <div class="price-body">
+              <div class="price-item">
+                <span class="price-name">Spiral Binding (Up to 50 pages)</span>
+                <span class="price-cost">Rs 50/book</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Spiral Binding (51-100 pages)</span>
+                <span class="price-cost">Rs 80/book</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Hard Binding (Up to 100 pages)</span>
+                <span class="price-cost">Rs 150/book</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Hard Binding (101-200 pages)</span>
+                <span class="price-cost">Rs 200/book</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Thermal Binding</span>
+                <span class="price-cost">Rs 70/book</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Tape Binding</span>
+                <span class="price-cost">Rs 40/book</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Thesis Binding (Hard Cover)</span>
+                <span class="price-cost">Rs 300/book</span>
+              </div>
+              <div class="price-note">
+                * Cover design charges extra
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finishing Services -->
+        <div class="col-lg-6 price-category" data-category="finishing">
+          <div class="price-table">
+            <div class="price-header">
+              <h4><i class="fas fa-file-shield me-2"></i>Finishing Services</h4>
+            </div>
+            <div class="price-body">
+              <div class="price-item">
+                <span class="price-name">Lamination (A4)</span>
+                <span class="price-cost">Rs 20/sheet</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Lamination (A3)</span>
+                <span class="price-cost">Rs 40/sheet</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Lamination (ID Card Size)</span>
+                <span class="price-cost">Rs 15/card</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Roll Lamination (per foot)</span>
+                <span class="price-cost">Rs 25/foot</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Punching (2 holes)</span>
+                <span class="price-cost">Rs 10/set</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Punching (4 holes)</span>
+                <span class="price-cost">Rs 15/set</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Cutting (per cut)</span>
+                <span class="price-cost">Rs 5/cut</span>
+              </div>
+              <div class="price-note">
+                * Minimum charges may apply for small jobs
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design & Special Services -->
+        <div class="col-lg-6 price-category" data-category="design">
+          <div class="price-table">
+            <div class="price-header">
+              <h4><i class="fas fa-pen-nib me-2"></i>Design & Special Services</h4>
+            </div>
+            <div class="price-body">
+              <div class="price-item">
+                <span class="price-name">Visiting Cards Design</span>
+                <span class="price-cost">Rs 200/design</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Visiting Cards Print (100 pcs)</span>
+                <span class="price-cost">Rs 400/set</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Brochure Design</span>
+                <span class="price-cost">Rs 500/design</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Brochure Print (A4, 100 pcs)</span>
+                <span class="price-cost">Rs 800/set</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Document Scanning (A4)</span>
+                <span class="price-cost">Rs 5/page</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Photo Scanning</span>
+                <span class="price-cost">Rs 30/photo</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Digital Conversion to PDF</span>
+                <span class="price-cost">Rs 10/file</span>
+              </div>
+              <div class="price-note">
+                * Design charges include 2 revisions
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Offers -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <div class="price-table">
+            <div class="price-header">
+              <h4><i class="fas fa-gift me-2"></i>Special Offers & Packages</h4>
+            </div>
+            <div class="price-body">
+              <div class="price-item">
+                <span class="price-name">Student Package (Print + Binding)</span>
+                <span class="price-cost">10% OFF</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Bulk Printing (500+ pages)</span>
+                <span class="price-cost">15% OFF</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Corporate Package (Visiting Cards + Brochures)</span>
+                <span class="price-cost">12% OFF</span>
+              </div>
+              <div class="price-item">
+                <span class="price-name">Thesis Package (Print + Hard Binding)</span>
+                <span class="price-cost">₹100 OFF</span>
+              </div>
+              <div class="price-note">
+                * All offers valid till 31st December 2023. Terms & conditions apply.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section-padding contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h6 class="section-subtitle">Contact Us</h6>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-description">Have questions or need a quote? Reach out to us and we'll get back to you as soon as possible.</p>
+      </div>
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="contact-info">
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div class="contact-details">
+                    <h4>Our Location</h4>
+                    <p>123 Printing Street, Business District, City, State 12345</p>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                  </div>
+                  <div class="contact-details">
+                    <h4>Phone Number</h4>
+                    <p>+91 98765 43210</p>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                  </div>
+                  <div class="contact-details">
+                    <h4>Email Address</h4>
+                    <p>info@printpro.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <form>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <input type="text" class="form-control" placeholder="Your Name" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <input type="email" class="form-control" placeholder="Your Email" required>
+                  </div>
+                  <div class="col-12 mb-3">
+                    <input type="text" class="form-control" placeholder="Subject">
+                  </div>
+                  <div class="col-12 mb-3">
+                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<div class="whatsapp-float">
+        <a href="https://wa.me/923328044439" target="_blank" class="whatsapp-link">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
+          <h5>About PrintPro</h5>
+          <p>We are a professional printing service provider with over 10 years of experience, dedicated to delivering high-quality printing solutions to our customers.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#prices">Prices</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+          <h5>Our Services</h5>
+          <ul>
+            <li><a href="#">Photocopy & Printing</a></li>
+            <li><a href="#">Photo Printing</a></li>
+            <li><a href="#">Binding Services</a></li>
+            <li><a href="#">Lamination</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Business Hours</h5>
+          <ul>
+            <li>Monday - Friday: 9AM - 8PM</li>
+            <li>Saturday: 10AM - 6PM</li>
+            <li>Sunday: 11AM - 4PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 PrintPro. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Notification -->
+  <div class="cart-notification" id="cartNotification">
+    <strong>Item added to cart:</strong> <span id="cartItemName"></span> (<span id="cartItemPrice"></span>)
+  </div>
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Function to animate counters
+    const counters = document.querySelectorAll(".stat-number");
+    const speed = 200; // lower = faster
+
+    const startCounting = () => {
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute("data-count");
+          const count = +counter.innerText;
+          const increment = target / speed;
+
+          if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 10);
+          } else {
+            counter.innerText = target.toLocaleString(); // format with commas
+          }
+        };
+        updateCount();
+      });
+    };
+
+    // Trigger counting when section appears on screen
+    const statsSection = document.querySelector(".stats-section");
+    let started = false;
+    window.addEventListener("scroll", () => {
+      const rect = statsSection.getBoundingClientRect();
+      if (!started && rect.top < window.innerHeight - 100) {
+        startCounting();
+        started = true;
+      }
+      
+      // Back to top button visibility
+      const backToTop = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+      
+      // Navbar scroll effect
+      const navbar = document.querySelector('.navbar');
+      if (window.pageYOffset > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Back to top functionality
+    document.getElementById('backToTop').addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Add to cart functionality
+    function addToCart(name, price) {
+      const notification = document.getElementById('cartNotification');
+      document.getElementById('cartItemName').textContent = name;
+      document.getElementById('cartItemPrice').textContent = price;
+      notification.classList.add('show');
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Price filter functionality
+    document.querySelectorAll('.price-filter-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons
+        document.querySelectorAll('.price-filter-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        const filter = this.getAttribute('data-filter');
+        
+        // Show/hide price categories based on filter
+        document.querySelectorAll('.price-category').forEach(category => {
+          if (filter === 'all' || category.getAttribute('data-category') === filter) {
+            category.style.display = 'block';
+          } else {
+            category.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
